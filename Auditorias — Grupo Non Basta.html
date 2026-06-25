@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Auditorias — Grupo Non Basta</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+:root{--bg:#F7F5F0;--surface:#FFFFFF;--border:#E4E0D8;--border-light:#EDE9E2;--text:#1A1814;--text-muted:#7A7670;--text-hint:#ABA8A2;--accent:#C8410A;--accent-light:#FDF1EC;--accent-border:#F0C4B0;--green:#1A7A4A;--green-light:#EBF7F1;--amber:#8A5800;--amber-light:#FFF8EC;--red:#A32020;--red-light:#FDF0F0;--info:#1A5FA3;--info-light:#EEF4FC;--radius:10px;--radius-sm:6px;--shadow:0 1px 3px rgba(0,0,0,0.07),0 1px 2px rgba(0,0,0,0.04)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;min-height:100vh}
+.shell{display:flex;min-height:100vh}
+.sidebar{width:220px;background:var(--surface);border-right:1px solid var(--border);flex-shrink:0;display:flex;flex-direction:column;position:fixed;top:0;left:0;height:100vh;z-index:100}
+.sidebar-brand{padding:20px 20px 16px;border-bottom:1px solid var(--border-light)}
+.sidebar-brand .logo{font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent)}
+.sidebar-brand .sub{font-size:12px;color:var(--text-muted);margin-top:2px}
+.sidebar-nav{padding:12px 10px;flex:1}
+.nav-item{display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--radius-sm);font-size:14px;color:var(--text-muted);cursor:pointer;border:none;background:none;width:100%;text-align:left;transition:all 0.15s;font-family:inherit}
+.nav-item i{font-size:18px}
+.nav-item:hover{background:var(--bg);color:var(--text)}
+.nav-item.active{background:var(--accent-light);color:var(--accent);font-weight:500}
+.main{margin-left:220px;padding:32px;max-width:780px}
+.page-header{margin-bottom:24px}
+.page-header h1{font-size:22px;font-weight:600}
+.page-header p{font-size:14px;color:var(--text-muted);margin-top:3px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:14px;box-shadow:var(--shadow)}
+.card-title{font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text-muted);margin-bottom:14px}
+.field{margin-bottom:14px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:13px;color:var(--text-muted);margin-bottom:5px;font-weight:500}
+.field select,.field textarea,.field input{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:9px 12px;font-size:14px;font-family:inherit;color:var(--text);background:var(--surface);transition:border-color 0.15s;outline:none}
+.field select:focus,.field textarea:focus{border-color:var(--accent)}
+.field textarea{resize:vertical;min-height:75px}
+.fields-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.area-block{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
+.area-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--border-light);background:var(--bg)}
+.area-head-left{display:flex;align-items:center;gap:10px}
+.area-head-left i{font-size:20px;color:var(--accent)}
+.area-head-left span{font-size:15px;font-weight:600}
+.area-avg{font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--info-light);color:var(--info)}
+.area-body{padding:4px 18px 14px}
+.subcat-head{display:flex;align-items:center;gap:7px;padding:12px 0 6px;font-size:12px;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;color:var(--text-muted);border-top:1px solid var(--border-light);margin-top:4px}
+.subcat-head:first-child{border-top:none;margin-top:0}
+.subcat-head i{font-size:15px}
+.turno{font-size:11px;font-weight:500;padding:2px 8px;border-radius:20px;margin-left:4px}
+.turno-m{background:var(--green-light);color:var(--green)}
+.turno-n{background:var(--amber-light);color:var(--amber)}
+.turno-mn{background:var(--info-light);color:var(--info)}
+.ctrl-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--border-light)}
+.ctrl-row:last-child{border-bottom:none}
+.ctrl-label{flex:1;font-size:14px}
+.stars{display:flex;gap:3px}
+.star{width:28px;height:28px;border-radius:5px;border:1px solid var(--border);background:var(--bg);cursor:pointer;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all 0.12s;font-family:inherit}
+.star:hover{border-color:var(--accent);color:var(--accent)}
+.star.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.score-val{min-width:26px;text-align:right;font-size:13px;font-weight:600;color:var(--text-muted)}
+.area-comment{margin-top:10px}
+.area-comment label{font-size:12px;color:var(--text-muted);font-weight:500;display:block;margin-bottom:4px}
+.area-comment textarea{width:100%;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text);background:var(--surface);resize:vertical;min-height:60px;outline:none;transition:border-color 0.15s}
+.area-comment textarea:focus{border-color:var(--accent)}
+.total-bar{display:flex;align-items:center;gap:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin:6px 0 20px;box-shadow:var(--shadow)}
+.total-score{font-size:32px;font-weight:700;min-width:90px}
+.total-score span{font-size:16px;font-weight:400;color:var(--text-muted)}
+.total-info{flex:1}
+.total-label{font-size:13px;color:var(--text-muted)}
+.progress-bar{height:6px;background:var(--border);border-radius:3px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;border-radius:3px;background:var(--accent);transition:width 0.35s ease}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:9px 20px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);cursor:pointer;font-size:14px;font-weight:500;color:var(--text);transition:all 0.15s;font-family:inherit}
+.btn:hover{background:var(--bg)}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-primary:hover{opacity:0.88;background:var(--accent)}
+.btn-ghost{color:var(--text-muted)}
+.filter-row{display:flex;gap:10px;margin-bottom:16px}
+.filter-row select{flex:1;border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 10px;font-size:13px;font-family:inherit;background:var(--surface);color:var(--text);outline:none}
+.hist-item{display:flex;align-items:center;gap:14px;padding:13px 0;border-bottom:1px solid var(--border-light);cursor:pointer}
+.hist-item:last-child{border-bottom:none}
+.hist-item:hover .hist-name{color:var(--accent)}
+.hist-score{min-width:52px;text-align:center;font-size:20px;font-weight:700;padding:6px 8px;border-radius:var(--radius-sm);background:var(--bg)}
+.hist-score.good{color:var(--green)}.hist-score.ok{color:var(--amber)}.hist-score.bad{color:var(--red)}
+.hist-info{flex:1}
+.hist-name{font-size:14px;font-weight:600;transition:color 0.12s}
+.hist-meta{font-size:12px;color:var(--text-muted);margin-top:2px}
+.hist-arrow{color:var(--text-hint);font-size:20px}
+.empty{text-align:center;padding:48px 20px;color:var(--text-muted)}
+.empty i{font-size:40px;display:block;margin-bottom:12px;color:var(--text-hint)}
+.empty p{font-size:14px}
+.detail-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.btn-back{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text-muted);background:none;border:none;cursor:pointer;font-family:inherit;padding:0}
+.btn-back:hover{color:var(--text)}
+.btn-delete{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--red);background:none;border:1px solid var(--border);border-radius:var(--radius-sm);cursor:pointer;font-family:inherit;padding:7px 14px}
+.btn-delete:hover{background:var(--red-light);border-color:var(--red)}
+.detail-ctrl{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border-light);font-size:14px}
+.detail-ctrl:last-child{border-bottom:none}
+.detail-ctrl-score{font-weight:600;white-space:nowrap;margin-left:12px}
+.conclusao-block{margin-bottom:14px}
+.conclusao-block h4{font-size:12px;font-weight:600;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase;margin-bottom:5px}
+.conclusao-block p{font-size:14px}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text);color:#fff;padding:11px 22px;border-radius:var(--radius);font-size:14px;font-weight:500;opacity:0;transition:opacity 0.25s;pointer-events:none;z-index:999;white-space:nowrap}
+.toast.show{opacity:1}
+@media(max-width:680px){
+  .sidebar{width:100%;height:auto;position:relative;flex-direction:row;align-items:center;border-right:none;border-bottom:1px solid var(--border)}
+  .sidebar-brand{padding:12px 16px;border-bottom:none;border-right:1px solid var(--border)}
+  .sidebar-nav{display:flex;padding:8px 10px}
+  .nav-item span{display:none}
+  .nav-item{padding:8px 12px}
+  .shell{flex-direction:column}
+  .main{margin-left:0;padding:16px}
+  .fields-row{grid-template-columns:1fr}
+  .star{width:24px;height:24px;font-size:12px}
+}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="sidebar-brand">
+      <div class="logo">Non Basta</div>
+      <div class="sub">Auditorias</div>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-item active" onclick="showPage('nova')" id="nav-nova"><i class="ti ti-plus"></i><span>Nova auditoria</span></button>
+      <button class="nav-item" onclick="showPage('historico')" id="nav-historico"><i class="ti ti-history"></i><span>Histórico</span></button>
+    </nav>
+  </aside>
+
+  <main class="main">
+    <div id="page-nova">
+      <div class="page-header"><h1>Nova auditoria</h1><p>Preenche todas as áreas e guarda no final</p></div>
+      <div class="card">
+        <div class="card-title">Identificação</div>
+        <div class="fields-row">
+          <div class="field"><label>Restaurante</label>
+            <select id="restaurante">
+              <option value="">— Selecionar —</option>
+              <option>Pasta Non Basta Elias</option><option>Pasta Non Basta Alvalade</option><option>Pasta Non Basta Cascais</option>
+              <option>Província</option><option>Memória</option><option>Vetrina Elias</option>
+              <option>Vetrina Cp. Ourique</option><option>Margarida</option><option>Madrasta</option>
+            </select>
+          </div>
+          <div class="field"><label>Responsável</label>
+            <select id="responsavel">
+              <option value="">— Selecionar —</option>
+              <option>Caco</option><option>Lourenço</option><option>Pai</option><option>Fred</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div id="areas-container"></div>
+      <div class="card">
+        <div class="card-title">Conclusão da visita</div>
+        <div class="field"><label>Principais pontos positivos</label><textarea id="positivos" placeholder="O que correu bem..."></textarea></div>
+        <div class="field"><label>Principais pontos a melhorar</label><textarea id="melhorar" placeholder="O que precisa de atenção..."></textarea></div>
+        <div class="field"><label>Ações a tomar até à próxima visita</label><textarea id="acoes" placeholder="Ações concretas, com dono e prazo..."></textarea></div>
+      </div>
+      <div class="total-bar">
+        <div class="total-score" id="total-display">— <span>/ 5</span></div>
+        <div class="total-info"><div class="total-label" id="total-sub">Preenche os pontos de controlo</div><div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="guardarAuditoria()"><i class="ti ti-device-floppy"></i> Guardar auditoria</button>
+        <button class="btn btn-ghost" onclick="limparFormulario()"><i class="ti ti-refresh"></i> Limpar</button>
+      </div>
+    </div>
+
+    <div id="page-historico" style="display:none">
+      <div id="hist-list-view">
+        <div class="page-header"><h1>Histórico</h1><p>Todas as auditorias registadas</p></div>
+        <div class="filter-row">
+          <select id="filter-rest" onchange="renderHistorico()">
+            <option value="">Todos os restaurantes</option>
+            <option>Pasta Non Basta Elias</option><option>Pasta Non Basta Alvalade</option><option>Pasta Non Basta Cascais</option>
+            <option>Província</option><option>Memória</option><option>Vetrina Elias</option>
+            <option>Vetrina Cp. Ourique</option><option>Margarida</option><option>Madrasta</option>
+          </select>
+          <select id="filter-resp" onchange="renderHistorico()">
+            <option value="">Todos os responsáveis</option>
+            <option>Caco</option><option>Lourenço</option><option>Pai</option><option>Fred</option>
+          </select>
+        </div>
+        <div class="card"><div id="hist-list"></div></div>
+      </div>
+      <div id="hist-detail-view" style="display:none"></div>
+    </div>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const AREAS=[
+  {id:"ambiente",label:"Ambiente e limpeza",icon:"ti-building-store",ctrls:["Limpeza geral da sala","Limpeza das casas de banho","Apresentação e mise-en-place das mesas","Temperatura e conforto do espaço","Música e ambiente geral"]},
+  {id:"equipas",label:"Equipas",icon:"ti-users",ctrls:["Pontualidade e horários","Motivação e postura","Cumprimento de procedimentos","Uniformes e apresentação pessoal"]},
+  {id:"fb",label:"F&B",icon:"ti-salad",subcats:[
+    {label:"Receção de mercadoria",icon:"ti-truck",turno:"M",ctrls:["Mercadoria verificada (quantidade, validade, temperatura)","Produtos não conformes rejeitados e nota de crédito pedida","Armazenamento imediato e correto"]},
+    {label:"Armazenamento",icon:"ti-box",turno:"M",ctrls:["Aplicação de FIFO em todas as câmaras/frios","Etiquetas e datas de validade visíveis"]},
+    {label:"Serviço de cozinha",icon:"ti-flame",turno:"MN",ctrls:["Mise-en-place e set up de cozinha","Pratos produzidos segundo as fichas técnicas","Pesagem e porcionamento controlado"]},
+    {label:"Encomendas",icon:"ti-clipboard-list",turno:"N",ctrls:["Conferência de stock antes de encomendar"]}
+  ]},
+  {id:"servico",label:"Serviço",icon:"ti-tool",ctrls:["Organização da sala","Receção e acolhimento do cliente","Rapidez e fluidez do serviço","Qualidade do atendimento","Gestão de delivery / Uber Eats"]},
+  {id:"comercial",label:"Comercial",icon:"ti-chart-line",ctrls:["Sugestão de entradas e sobremesas","Upselling (bebidas, extras)","Conhecimento da ementa e sugestões"]}
+];
+
+const scores={};
+function initScores(){AREAS.forEach(a=>{scores[a.id]={};if(a.subcats){let i=0;a.subcats.forEach(sc=>sc.ctrls.forEach(()=>{scores[a.id][i]=null;i++;}));}else a.ctrls.forEach((_,i)=>scores[a.id][i]=null);});}
+initScores();
+
+function turnoHTML(t){if(t==="M")return'<span class="turno turno-m">Manhã</span>';if(t==="N")return'<span class="turno turno-n">Noite</span>';return'<span class="turno turno-mn">Manhã / Noite</span>';}
+
+function starsHTML(areaId,idx){return'<div class="stars">'+[0,1,2,3,4,5].map(v=>`<button class="star" onclick="setScore('${areaId}',${idx},${v})" id="star-${areaId}-${idx}-${v}">${v}</button>`).join('')+'</div><span class="score-val" id="sv-'+areaId+'-'+idx+'">—</span>';}
+
+function buildAreas(){
+  const c=document.getElementById('areas-container');c.innerHTML='';
+  AREAS.forEach(area=>{
+    let inner=`<div class="area-head"><div class="area-head-left"><i class="ti ${area.icon}"></i><span>${area.label}</span></div><span class="area-avg" id="avg-${area.id}">—</span></div><div class="area-body">`;
+    if(area.subcats){let idx=0;area.subcats.forEach(sc=>{inner+=`<div class="subcat-head"><i class="ti ${sc.icon}"></i>${sc.label}${turnoHTML(sc.turno)}</div>`;sc.ctrls.forEach(ctrl=>{inner+=`<div class="ctrl-row"><span class="ctrl-label">${ctrl}</span>${starsHTML(area.id,idx)}</div>`;idx++;});});}
+    else area.ctrls.forEach((ctrl,i)=>{inner+=`<div class="ctrl-row"><span class="ctrl-label">${ctrl}</span>${starsHTML(area.id,i)}</div>`;});
+    inner+=`<div class="area-comment"><label>Comentários — ${area.label}</label><textarea id="com-${area.id}" placeholder="Notas e observações..."></textarea></div></div>`;
+    const div=document.createElement('div');div.className='area-block';div.innerHTML=inner;c.appendChild(div);
+  });
+}
+
+function setScore(areaId,idx,val){
+  scores[areaId][idx]=val;
+  [0,1,2,3,4,5].forEach(v=>{const el=document.getElementById(`star-${areaId}-${idx}-${v}`);if(el)el.classList.toggle('active',v<=val);});
+  const sv=document.getElementById(`sv-${areaId}-${idx}`);if(sv)sv.textContent=val;
+  updateAvg(areaId);updateTotal();
+}
+
+function areaAvg(id){const vals=Object.values(scores[id]).filter(v=>v!==null);if(!vals.length)return null;return vals.reduce((a,b)=>a+b,0)/vals.length;}
+
+function updateAvg(id){const avg=areaAvg(id);const el=document.getElementById(`avg-${id}`);if(el)el.textContent=avg===null?'—':avg.toFixed(1);}
+
+function updateTotal(){
+  const avgs=AREAS.map(a=>areaAvg(a.id)).filter(v=>v!==null);
+  const disp=document.getElementById('total-display'),sub=document.getElementById('total-sub'),fill=document.getElementById('progress-fill');
+  if(!avgs.length){disp.innerHTML='— <span>/ 5</span>';fill.style.width='0%';sub.textContent='Preenche os pontos de controlo';return;}
+  const total=avgs.reduce((a,b)=>a+b,0)/avgs.length;
+  disp.innerHTML=`${total.toFixed(1)} <span>/ 5</span>`;
+  fill.style.width=(total/5*100).toFixed(0)+'%';
+  sub.textContent=`${avgs.length} de ${AREAS.length} áreas avaliadas`;
+}
+
+function guardarAuditoria(){
+  const rest=document.getElementById('restaurante').value,resp=document.getElementById('responsavel').value;
+  if(!rest||!resp){showToast('Seleciona o restaurante e o responsável');return;}
+  const avgs=AREAS.map(a=>areaAvg(a.id)),filled=avgs.filter(v=>v!==null);
+  if(!filled.length){showToast('Preenche pelo menos uma área');return;}
+  const total=filled.reduce((a,b)=>a+b,0)/filled.length;
+  const rec={id:Date.now(),restaurante:rest,responsavel:resp,data:new Date().toLocaleDateString('pt-PT'),ts:Date.now(),total:+total.toFixed(2),areas:{},comentarios:{},conclusao:{positivos:document.getElementById('positivos').value,melhorar:document.getElementById('melhorar').value,acoes:document.getElementById('acoes').value}};
+  AREAS.forEach((a,ai)=>{rec.areas[a.id]={scores:{...scores[a.id]},avg:avgs[ai]};rec.comentarios[a.id]=document.getElementById(`com-${a.id}`).value;});
+  const all=getAuditorias();all.push(rec);saveAuditorias(all);
+  showToast('Auditoria guardada ✓');limparFormulario();showPage('historico');
+}
+
+function limparFormulario(){
+  document.getElementById('restaurante').value='';document.getElementById('responsavel').value='';
+  initScores();
+  AREAS.forEach(area=>{
+    Object.keys(scores[area.id]).forEach(i=>{[0,1,2,3,4,5].forEach(v=>{const el=document.getElementById(`star-${area.id}-${i}-${v}`);if(el)el.classList.remove('active');});const sv=document.getElementById(`sv-${area.id}-${i}`);if(sv)sv.textContent='—';});
+    const avg=document.getElementById(`avg-${area.id}`);if(avg)avg.textContent='—';
+    const com=document.getElementById(`com-${area.id}`);if(com)com.value='';
+  });
+  ['positivos','melhorar','acoes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('total-display').innerHTML='— <span>/ 5</span>';
+  document.getElementById('progress-fill').style.width='0%';
+  document.getElementById('total-sub').textContent='Preenche os pontos de controlo';
+}
+
+function getAuditorias(){try{return JSON.parse(localStorage.getItem('gnb_auditorias')||'[]');}catch{return[];}}
+function saveAuditorias(a){try{localStorage.setItem('gnb_auditorias',JSON.stringify(a));}catch(e){}}
+
+function renderHistorico(){
+  const fR=document.getElementById('filter-rest').value,fResp=document.getElementById('filter-resp').value;
+  const data=getAuditorias().filter(a=>(!fR||a.restaurante===fR)&&(!fResp||a.responsavel===fResp)).sort((a,b)=>b.ts-a.ts);
+  const el=document.getElementById('hist-list');
+  if(!data.length){el.innerHTML='<div class="empty"><i class="ti ti-clipboard-off"></i><p>Sem auditorias registadas</p></div>';return;}
+  el.innerHTML=data.map(a=>{const cls=a.total>=4?'good':a.total>=2.5?'ok':'bad';return`<div class="hist-item" onclick="showDetail(${a.id})"><div class="hist-score ${cls}">${a.total.toFixed(1)}</div><div class="hist-info"><div class="hist-name">${a.restaurante}</div><div class="hist-meta">${a.data} · ${a.responsavel}</div></div><i class="ti ti-chevron-right hist-arrow"></i></div>`;}).join('');
+}
+
+function showDetail(id){
+  const a=getAuditorias().find(x=>x.id===id);if(!a)return;
+  const cls=a.total>=4?'good':a.total>=2.5?'ok':'bad';
+  let areaHTML='';
+  AREAS.forEach(area=>{
+    const avg=a.areas[area.id]?.avg;let rows='';
+    if(area.subcats){let idx=0;area.subcats.forEach(sc=>{rows+=`<div class="subcat-head"><i class="ti ${sc.icon}"></i>${sc.label}${turnoHTML(sc.turno)}</div>`;sc.ctrls.forEach(ctrl=>{const s=a.areas[area.id]?.scores?.[idx];rows+=`<div class="detail-ctrl"><span>${ctrl}</span><span class="detail-ctrl-score">${s!==null&&s!==undefined?s:'—'} / 5</span></div>`;idx++;});});}
+    else area.ctrls.forEach((ctrl,i)=>{const s=a.areas[area.id]?.scores?.[i];rows+=`<div class="detail-ctrl"><span>${ctrl}</span><span class="detail-ctrl-score">${s!==null&&s!==undefined?s:'—'} / 5</span></div>`;});
+    const com=a.comentarios?.[area.id];
+    areaHTML+=`<div class="area-block"><div class="area-head"><div class="area-head-left"><i class="ti ${area.icon}"></i><span>${area.label}</span></div><span class="area-avg">${avg!==null&&avg!==undefined?avg.toFixed(1):'—'}</span></div><div class="area-body">${rows}${com?`<div class="area-comment" style="margin-top:8px"><label>Comentários</label><p style="font-size:13px;color:var(--text-muted);font-style:italic;margin-top:2px">${com}</p></div>`:''}</div></div>`;
+  });
+  document.getElementById('hist-detail-view').innerHTML=`
+    <div class="detail-nav"><button class="btn-back" onclick="closeDetail()"><i class="ti ti-arrow-left"></i> Voltar</button><button class="btn-delete" onclick="eliminarAuditoria(${a.id})"><i class="ti ti-trash"></i> Eliminar</button></div>
+    <div class="card"><h2 style="font-size:18px;font-weight:600">${a.restaurante}</h2><p style="font-size:13px;color:var(--text-muted);margin-top:4px">${a.data} · ${a.responsavel}</p>
+    <div class="total-bar" style="margin-top:14px;margin-bottom:0"><div class="total-score ${cls}">${a.total.toFixed(1)} <span>/ 5</span></div><div class="total-info"><div class="total-label">${AREAS.length} áreas avaliadas</div><div class="progress-bar"><div class="progress-fill" style="width:${(a.total/5*100).toFixed(0)}%"></div></div></div></div></div>
+    ${areaHTML}
+    <div class="card"><div class="card-title">Conclusão</div><div class="conclusao-block"><h4>Pontos positivos</h4><p>${a.conclusao?.positivos||'—'}</p></div><div class="conclusao-block"><h4>A melhorar</h4><p>${a.conclusao?.melhorar||'—'}</p></div><div class="conclusao-block"><h4>Ações</h4><p>${a.conclusao?.acoes||'—'}</p></div></div>`;
+  document.getElementById('hist-list-view').style.display='none';
+  document.getElementById('hist-detail-view').style.display='block';
+}
+
+function closeDetail(){document.getElementById('hist-list-view').style.display='block';document.getElementById('hist-detail-view').style.display='none';}
+function eliminarAuditoria(id){if(!confirm('Eliminar esta auditoria?'))return;saveAuditorias(getAuditorias().filter(a=>a.id!==id));closeDetail();renderHistorico();showToast('Auditoria eliminada');}
+function showPage(p){document.getElementById('page-nova').style.display=p==='nova'?'block':'none';document.getElementById('page-historico').style.display=p==='historico'?'block':'none';document.getElementById('nav-nova').classList.toggle('active',p==='nova');document.getElementById('nav-historico').classList.toggle('active',p==='historico');if(p==='historico')renderHistorico();}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+buildAreas();
+</script>
+</body>
+</html>
